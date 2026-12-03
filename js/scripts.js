@@ -237,8 +237,29 @@ if (contactForm && successMessage) {
         })
         .then(response => {
             if (response.ok) {
+
                 contactForm.reset();
-                window.location.href = "gracias.html";
+
+                let redirigido = false;
+                const irAGracias = () => {
+                    if (redirigido) return;
+                    redirigido = true;
+                    window.location.href = "gracias.html";
+                };
+
+                // Si Google no responde o está bloqueado, redirige igual
+                setTimeout(irAGracias, 1500);
+
+                // Conversión de Google Ads
+                if (typeof gtag === "function") {
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-18430708679/TueXCKK0we4cEMeXudRE',
+                        'value': 1.0,
+                        'currency': 'ARS',
+                        'event_callback': irAGracias
+                    });
+                }
+
             } else {
                 mostrarError();
             }
